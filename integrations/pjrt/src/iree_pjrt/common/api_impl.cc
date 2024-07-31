@@ -2258,6 +2258,7 @@ void BindMonomorphicApi(PJRT_Api* api) {
     args->attributes = nullptr;
     return nullptr;
   };
+
   api->PJRT_Plugin_Initialize =
       +[](PJRT_Plugin_Initialize_Args* args) -> PJRT_Error* { return nullptr; };
 
