@@ -15,3 +15,24 @@ cc_library(
     hdrs = [ "xla/pjrt/c/pjrt_c_api.h" ],
     includes = [ "." ],
 )
+
+proto_library(
+    name = "xla_data-proto",
+    srcs = [ "xla/xla_data.proto" ],
+    # import_prefix = "xla",
+    strip_import_prefix = "",
+)
+
+proto_library(
+    name = "compile_options-proto",
+    srcs = [ "xla/pjrt/compile_options.proto" ],
+    deps = [ ":xla_data-proto" ],
+    exports = [ ":xla_data-proto" ],
+    # import_prefix = "xla/pjrt",
+    strip_import_prefix = "",
+)
+
+cc_proto_library(
+    name = "compile_options_cc_proto",
+    deps = [":compile_options-proto"],
+)

@@ -57,6 +57,7 @@ cc_library(
         "//compiler/bindings/c:loader",
         "//integrations/pjrt/src/iree_pjrt/partitioner_api:loader",
         "//integrations/pjrt/src/iree_pjrt/partitioner_api:partitioner_api",
+        "//integrations/pjrt/third_party/pjrt_c_api:compile_options_cc_proto",
     ],
 )
 
@@ -69,12 +70,17 @@ cc_library(
 
 cc_library(
     name = "dylib_platform",
-    hdrs = [ "dylib_platform.h" ],
-    srcs = [ "dylib_platform.cc" ],
+    hdrs = [
+        "dylib_platform.h",
+        "command_line_utils.h",
+    ],
+    srcs = [
+        "dylib_platform.cc",
+        "command_line_utils.cc",
+    ],
     deps = [
         ":common",
         ":debugging",
-        "//runtime/src/iree/base/internal:file_io",
         "//runtime/src/iree/base/internal:path",
     ],
 )
